@@ -163,17 +163,17 @@ def build_robe(mat):
         (3.34, 1.30, 0.72),
         (3.06, 1.24, 0.68),
         (2.72, 1.34, 0.76),
-        (2.20, 1.66, 1.02),
-        (1.66, 1.94, 1.20),
+        (2.22, 1.70, 1.04),
+        (1.70, 2.00, 1.24),
     ]
     rings = [ring_superellipse(z, w, d, n=n, p=0.68) for z, w, d in ring_specs]
     hem = rings[-1]
     for i, v in enumerate(hem):
-        depth = 0.80 if i % 2 == 0 else 1.44
+        depth = 0.70 if i % 2 == 0 else 1.52
         depth += 0.06 * jitter(i, 3)
         v.z = depth
     front_i = min(range(n), key=lambda i: abs(math.atan2(hem[i].y, hem[i].x) + math.pi / 2))
-    hem[front_i].z = 1.24
+    hem[front_i].z = 1.34
     robe = loft("Robe", rings, mat["black"])
     assign_fn(robe, robe_weight)
 
